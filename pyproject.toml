@@ -1,0 +1,19 @@
+[project]
+name = "tetris"
+version = "0.1.0"
+description = "A Python-served single-page neon Tetris game"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.scripts]
+tetris = "server:main"
+
+[build-system]
+requires = ["uv_build>=0.8.0,<0.9"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "tetris"
+namespace = true
+

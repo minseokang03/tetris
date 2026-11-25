@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1b">
+  <title>NEON STACK — Tetris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Stack 홈"><span class="brand-mark">▦</span><span>NEON<span class="brand-accent">STACK</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span> ARCADE MODE <span class="meta-separator">/</span> <span id="state-label">READY</span></div>
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="효과음 켜기" title="효과음 토글"><span id="sound-icon">♪</span></button>
+    </header>
+
+    <section class="intro-row">
+      <div><p class="eyebrow"><span class="eyebrow-line"></span> THE CLASSIC, REIMAGINED</p><h1>Make your<br><span>next move.</span></h1></div>
+      <p class="intro-copy">쌓고, 정리하고, 더 높이.<br>네온 그리드 위에서 기록을 갱신하세요.</p>
+    </section>
+
+    <section class="game-layout" aria-label="테트리스 게임">
+      <aside class="side-column left-column">
+        <article class="panel score-panel"><div class="panel-label">TOTAL SCORE <span>01</span></div><div class="score-value" id="score">000000</div><div class="score-rule"></div><div class="stats-grid"><div><span class="stat-label">LEVEL</span><strong id="level">01</strong></div><div><span class="stat-label">LINES</span><strong id="lines">00</strong></div></div></article>
+        <article class="panel next-panel"><div class="panel-label">UP NEXT <span>02</span></div><div class="preview-wrap"><canvas id="next-canvas" width="144" height="104" aria-label="다음 블록 미리보기"></canvas></div><div class="next-caption" id="next-caption">GET READY</div></article>
+        <article class="tip-card"><span class="tip-spark">✳</span><div><strong>STACK SMART</strong><p>평평한 표면을 유지하면 더 큰 콤보를 만들 수 있어요.</p></div></article>
+      </aside>
+
+      <div class="board-frame"><div class="board-topline"><span><i></i> LIVE FIELD</span><span id="board-status">10 × 20</span></div><div class="board-stage"><canvas id="board" width="300" height="600" aria-label="10열 20행 테트리스 게임 보드"></canvas><div class="overlay" id="overlay" aria-live="polite"><div class="overlay-card"><div class="overlay-kicker" id="overlay-kicker">SYSTEM READY</div><h2 id="overlay-title">Ready to<br>stack?</h2><p id="overlay-copy">한 번의 움직임이 게임을 시작합니다.</p><button id="overlay-button" type="button"><span>게임 시작</span><b>↗</b></button><div class="overlay-hint" id="overlay-hint">ENTER / SPACE TO START</div></div></div></div><div class="board-foot"><span><span class="pulse-dot"></span> <span id="foot-state">WAITING FOR INPUT</span></span><span>BEST PLAYED FOCUSED</span></div></div>
+
+      <aside class="side-column right-column">
+        <article class="panel controls-panel"><div class="panel-label">HOW TO PLAY <span>03</span></div><div class="control-list"><div><span class="key">←</span><span class="key">→</span><p>이동 <small>MOVE</small></p></div><div><span class="key">↑</span><p>회전 <small>ROTATE</small></p></div><div><span class="key">↓</span><p>빠르게 내리기 <small>SOFT DROP</small></p></div><div><span class="key key-wide">SPACE</span><p>즉시 내리기 <small>HARD DROP</small></p></div><div><span class="key key-wide">P / ESC</span><p>일시정지 <small>PAUSE</small></p></div></div></article>
+        <article class="level-card"><div class="level-orbit">↗</div><span class="stat-label">CURRENT PACE</span><strong id="pace">CHILL</strong><p>레벨이 오르면 블록이 더 빠르게 떨어집니다.</p><div class="pace-track"><i id="pace-fill"></i></div></article>
+        <div class="mini-footer"><span>BUILT FOR THE NEXT MOVE</span><span>© 2025 NS</span></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>NO SAVE POINTS. JUST ONE MORE ROUND.</span><span>← → MOVE <b>·</b> ↑ ROTATE <b>·</b> SPACE DROP <b>·</b> P PAUSE</span></footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
